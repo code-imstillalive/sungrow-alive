@@ -1818,13 +1818,20 @@
          "type": "custom:sungrow-matrix-card",
          "groups": [
           {
-           "title": "Whole-home backup",
+           "title": "Backup",
            "rows": [
             {
-             "label": "Backup",
+             "label": "Backup mode",
              "entities": [
               "select.sungrow_inverter_1_backup_off_grid_option",
               "select.sungrow_inverter_2_backup_off_grid_option"
+             ]
+            },
+            {
+             "label": "Whole-home backup",
+             "entities": [
+              "select.sungrow_inverter_1_whole_home_backup",
+              "select.sungrow_inverter_2_whole_home_backup"
              ]
             },
             {
@@ -2188,10 +2195,17 @@
                 ]
                },
                {
-                "label": "Backup",
+                "label": "Backup mode",
                 "entities": [
                  "select.sungrow_inverter_1_backup_off_grid_option",
                  "select.sungrow_inverter_2_backup_off_grid_option"
+                ]
+               },
+               {
+                "label": "Whole-home backup",
+                "entities": [
+                 "select.sungrow_inverter_1_whole_home_backup",
+                 "select.sungrow_inverter_2_whole_home_backup"
                 ]
                },
                {
@@ -2865,10 +2879,18 @@
                 "readonly": true
                },
                {
-                "label": "Whole-home backup",
+                "label": "Backup mode",
                 "entities": [
                  "select.sungrow_inverter_1_backup_off_grid_option",
                  "select.sungrow_inverter_2_backup_off_grid_option"
+                ],
+                "readonly": true
+               },
+               {
+                "label": "Whole-home backup",
+                "entities": [
+                 "select.sungrow_inverter_1_whole_home_backup",
+                 "select.sungrow_inverter_2_whole_home_backup"
                 ],
                 "readonly": true
                },
@@ -3069,9 +3091,14 @@
               "33047, 33048"
              ],
              [
-              "Whole-home backup",
-              "Whether the inverter carries the backup circuits through a grid outage",
+              "Backup mode",
+              "Whether the inverter keeps running when the grid goes out",
               "13075"
+             ],
+             [
+              "Whole-home backup",
+              "Sungrow's whole-home backup setting, separate from Backup mode",
+              "31216"
              ],
              [
               "Backup reserve",

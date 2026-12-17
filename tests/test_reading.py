@@ -19,7 +19,7 @@ def house(base: int = 502) -> list[F.Device]:
 
 def test_every_field_is_there():
     counts = {kind: len(F.fields_for(kind)) for kind in F.KIND_NAMES}
-    assert sum(counts[d.kind] for d in house()) == 380
+    assert sum(counts[d.kind] for d in house()) == 382  # 17 Dec 2026: + whole-home backup (31215) on each inverter
 
 
 def test_not_available_is_no_value():

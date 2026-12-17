@@ -298,7 +298,10 @@ def inverter() -> list[Field]:
         # settings (holding registers): read every 60 s and right after a write
         Field("pv_power_limitation", "PV power limitation", (Reg(H, 13017, "u16"),), "enum", "setting",
               options={0xAA: "Limit PV", 0x55: "Allow PV"}, category="config"),
+        # Backup mode (13074): the inverter keeps running when the grid goes out.
+        # Whole-home backup (31215) is a separate switch.
         Field("off_grid", "Backup (off-grid) option", (Reg(H, 13074, "u16"),), "enum", "setting", options=AA55, category="config"),
+        Field("whole_home_backup", "Whole-home backup", (Reg(H, 31215, "u16"),), "enum", "setting", options=AA55, category="config"),
         Field("feed_in_limitation", "Feed-in limitation", (Reg(H, 13086, "u16"),), "enum", "setting", options=AA55, category="config"),
         Field("feed_in_ratio", "Feed-in limitation ratio", (Reg(H, 13087, "u16"),), "percent", "setting", scale=0.1, category="config"),
         Field(
@@ -411,6 +414,7 @@ INVERTER_CONTROLS: dict[str, dict[str, Any]] = {
     "max_discharge_power": {"kind": "number", "min": 0, "max_key": "bdc_rated_power", "step": 10},
     "pv_power_limitation": {"kind": "select"},
     "off_grid": {"kind": "select"},
+    "whole_home_backup": {"kind": "select"},
     "feed_in_limitation": {"kind": "select"},
     "feed_in_ratio": {"kind": "number", "min": 0, "max": 100, "step": 0.1},
 }
