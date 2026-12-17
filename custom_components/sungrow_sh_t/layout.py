@@ -342,8 +342,9 @@ def grid() -> dict:
 
 
 def backup() -> dict:
-    groups = [group("Whole-home backup", I, [
-        row("Backup", inv("select.sungrow_inverter_{n}_backup_off_grid_option")),
+    groups = [group("Backup", I, [
+        row("Backup mode", inv("select.sungrow_inverter_{n}_backup_off_grid_option")),
+        row("Whole-home backup", inv("select.sungrow_inverter_{n}_whole_home_backup")),
         row("Reserve", inv("number.sungrow_inverter_{n}_reserved_soc_for_backup")),
         row("Backup power", inv("sensor.sungrow_inverter_{n}_backup_power"), bar=True),
         row("Frequency", inv("sensor.sungrow_inverter_{n}_backup_frequency")),
@@ -389,7 +390,8 @@ def controls() -> dict:
             row("Max SoC", inv("number.sungrow_inverter_{n}_max_soc")),
             row("Max charge power", inv("number.sungrow_inverter_{n}_max_battery_charge_power")),
             row("Max discharge power", inv("number.sungrow_inverter_{n}_max_battery_discharge_power")),
-            row("Backup", inv("select.sungrow_inverter_{n}_backup_off_grid_option")),
+            row("Backup mode", inv("select.sungrow_inverter_{n}_backup_off_grid_option")),
+            row("Whole-home backup", inv("select.sungrow_inverter_{n}_whole_home_backup")),
             row("Backup reserve", inv("number.sungrow_inverter_{n}_reserved_soc_for_backup")),
         ], color=TEAL),
         group("Grid limits", I, [
@@ -464,7 +466,8 @@ def help_page() -> dict:
     now = group("Right now: what is on", I, [
         row("System", inv("select.sungrow_inverter_{n}_system_mode"), tones=RUNNING, **ro),
         row("Forced charge / discharge", inv("select.sungrow_inverter_{n}_forced_charge_discharge"), tones=FORCED, **ro),
-        row("Whole-home backup", inv("select.sungrow_inverter_{n}_backup_off_grid_option"), **ro),
+        row("Backup mode", inv("select.sungrow_inverter_{n}_backup_off_grid_option"), **ro),
+        row("Whole-home backup", inv("select.sungrow_inverter_{n}_whole_home_backup"), **ro),
         row("Solar limit", inv("select.sungrow_inverter_{n}_pv_power_limitation"), tones=SOLAR_LIMIT, **ro),
         row("Export limit", inv("select.sungrow_inverter_{n}_feed_in_limitation"), **ro),
         row("Export limit mode", inv("select.sungrow_inverter_{n}_export_limit_mode"), **ro),
@@ -503,7 +506,8 @@ def help_page() -> dict:
             ["Forced power", "The power of a forced charge or discharge", "13052"],
             ["Min SoC, Max SoC", "The battery's lower and upper limits", "13059, 13058"],
             ["Max charge / discharge power", "The battery's power limits", "33047, 33048"],
-            ["Whole-home backup", "Whether the inverter carries the backup circuits through a grid outage", "13075"],
+            ["Backup mode", "Whether the inverter keeps running when the grid goes out", "13075"],
+            ["Whole-home backup", "Sungrow's whole-home backup setting, separate from Backup mode", "31216"],
             ["Backup reserve", "State of charge kept back for an outage", "13100"],
             ["Solar limit", "Limit PV stops solar production; Allow PV lets it run", "13018"],
             ["Export limit", "Caps export to the grid at the export limit (kW or %)", "13087; 13074 kW, 13088 %"],
