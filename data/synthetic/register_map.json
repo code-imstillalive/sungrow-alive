@@ -1243,6 +1243,17 @@
      "platform": "sensor"
     },
     {
+     "name": "inv1 Whole-home backup",
+     "unique_id": "synthetic_inverter1_whole_home_backup",
+     "address": 31215,
+     "input_type": "holding",
+     "data_type": "uint16",
+     "slave": 1,
+     "unit": 1,
+     "scan_interval": 30,
+     "platform": "sensor"
+    },
+    {
      "name": "inv1 Feed-in limitation",
      "unique_id": "synthetic_inverter1_feed_in_limitation",
      "address": 13086,
@@ -2775,6 +2786,17 @@
      "name": "inv2 Backup (off-grid) option",
      "unique_id": "synthetic_inverter2_off_grid",
      "address": 13074,
+     "input_type": "holding",
+     "data_type": "uint16",
+     "slave": 2,
+     "unit": 2,
+     "scan_interval": 30,
+     "platform": "sensor"
+    },
+    {
+     "name": "inv2 Whole-home backup",
+     "unique_id": "synthetic_inverter2_whole_home_backup",
+     "address": 31215,
      "input_type": "holding",
      "data_type": "uint16",
      "slave": 2,
